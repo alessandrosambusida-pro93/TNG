@@ -1,0 +1,6 @@
+# Escludo le cartelle generate in automatico da Vite, Vitest e npm
+dist/
+coverage/
+node_modules/
+# Escludo il lock file perché lo scrive npm, non io
+package-lock.json
