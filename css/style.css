@@ -1,0 +1,12 @@
+/* Applico un reset di base: tutti gli elementi calcolano le dimensioni includendo bordi e padding */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Azzero il margine predefinito del browser e uso il font di sistema */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}

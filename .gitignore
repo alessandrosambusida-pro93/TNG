@@ -1,0 +1,10 @@
+# Escludo le dipendenze: le rigenero con npm install
+node_modules/
+# Escludo la build: la crea Netlify durante il deploy
+dist/
+# Escludo il report di copertura: lo rigenero con npm run coverage
+coverage/
+# Escludo i file con dati sensibili, se un giorno ne avrò bisogno
+.env
+# Escludo i file di sistema creati da macOS
+.DS_Store
