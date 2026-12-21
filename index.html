@@ -10,8 +10,24 @@
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body>
-    <!-- Preparo il contenitore in cui la view inserirà le notizie -->
-    <main id="app"></main>
+    <!-- Intestazione con il nome dell'applicazione -->
+    <header class="site-header">
+      <h1 class="site-header__title">Tech News</h1>
+      <p class="site-header__subtitle">Le ultime notizie dal mondo tech, da Hacker News</p>
+    </header>
+
+    <!-- Contenuto principale: la struttura è fissa, la view riempie solo la lista -->
+    <main id="app" class="news">
+      <!-- Lista delle news: la view aggiunge qui una voce per ogni notizia -->
+      <ul id="news-list" class="news__list"></ul>
+
+      <!-- Messaggi di stato: role="status" li fa leggere ai lettori di schermo senza spostare il focus -->
+      <p id="news-status" class="news__status" role="status" aria-live="polite"></p>
+
+      <!-- Pulsante per caricare altre news: resta nascosto finché la view non lo mostra -->
+      <button id="load-more" class="news__button" type="button" hidden>Load more</button>
+    </main>
+
     <!-- Carico main.js come ES Module, così posso usare import ed export -->
     <script type="module" src="/js/main.js"></script>
   </body>
