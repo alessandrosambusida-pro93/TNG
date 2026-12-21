@@ -1,0 +1,2 @@
+# Salvo tutti i file di testo con terminazioni di riga LF, su qualsiasi sistema operativo
+* text=auto eol=lf
