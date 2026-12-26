@@ -10,3 +10,278 @@ body {
   margin: 0;
   font-family: system-ui, sans-serif;
 }
+
+/* ==========================================================================
+   Variabili: colori, caratteri e spazi raccolti in un unico punto
+   ========================================================================== */
+
+:root {
+  /* Dico al browser che la pagina supporta sia il tema chiaro sia quello scuro */
+  color-scheme: light dark;
+
+  /* Carta: sfondo grigio-azzurro freddo, più riposante del bianco puro */
+  --color-paper: #eef1f4;
+  /* Inchiostro: colore del testo principale e dei titoli */
+  --color-ink: #1b2430;
+  /* Grafite: testo secondario, come date e sottotitolo */
+  --color-graphite: #5a6573;
+  /* Linea: la riga verticale che unisce le news in ordine di tempo */
+  --color-rule: #c5cdd6;
+  /* Segnale: il blu dei link, usato per passaggio del mouse e focus */
+  --color-signal: #1f5fd6;
+  /* Visitato: viola per i titoli già aperti, così so quali news ho già letto */
+  --color-visited: #6b3fa0;
+  /* Errore: rosso per i messaggi di errore */
+  --color-error: #b3261e;
+
+  /* Titoli in un carattere con grazie, testi in quello di sistema: due famiglie ben distinte */
+  --font-headline: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  --font-text: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Scala degli spazi: ogni valore è multiplo di 0,25rem, così le distanze restano coerenti */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --space-7: 4rem;
+
+  /* Larghezza massima del contenuto: righe brevi si leggono meglio */
+  --measure: 44rem;
+
+  /* Margine laterale fluido: 20px sugli smartphone, cresce con lo schermo fino a 40px */
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
+}
+
+/* Tema scuro: cambio solo i colori, il resto della pagina li riprende dalle variabili */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #141a21;
+    --color-ink: #e3e8ee;
+    --color-graphite: #9aa6b4;
+    --color-rule: #2e3844;
+    --color-signal: #7fa8f5;
+    --color-visited: #b79be6;
+    --color-error: #ff8a80;
+  }
+}
+
+/* ==========================================================================
+   Base: impostazioni comuni a tutta la pagina
+   ========================================================================== */
+
+/* Tutti gli elementi calcolano le dimensioni includendo bordi e padding */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Garantisco che hidden nasconda sempre l'elemento, anche se una classe gli assegna un display */
+[hidden] {
+  display: none !important;
+}
+
+/* Evito che il testo venga ingrandito in automatico ruotando lo smartphone */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  /* Vado a capo anche dentro le parole troppo lunghe, invece di allargare la pagina */
+  overflow-wrap: break-word;
+}
+
+/* Rendo sempre visibile il focus da tastiera, con un contorno ben distinto */
+:focus-visible {
+  outline: 3px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* Nascondo un testo alla vista ma lo lascio leggere ai lettori di schermo */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Intestazione
+   ========================================================================== */
+
+/* Centro la colonna e lascio spazio ai lati sugli schermi piccoli */
+.site-header {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: var(--space-6) var(--gutter) var(--space-5);
+}
+
+/* Il nome dell'app è l'unico elemento grande della pagina: tutto il resto resta sobrio */
+.site-header__title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: clamp(3rem, 2rem + 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.site-header__subtitle {
+  margin: var(--space-3) 0 0;
+  /* Distribuisco le parole in modo equilibrato tra le righe, senza una parola sola in fondo */
+  text-wrap: balance;
+  color: var(--color-graphite);
+  font-size: 1.125rem;
+}
+
+/* ==========================================================================
+   Lista delle news
+   ========================================================================== */
+
+.news {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 0 var(--gutter) var(--space-7);
+}
+
+/* La linea verticale unisce le news: sono in ordine di tempo, dalla più recente */
+.news__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--color-rule);
+}
+
+.news__item {
+  position: relative;
+  padding: 0 0 var(--space-5) var(--space-5);
+}
+
+/* Disegno un punto sulla linea per ogni news, all'altezza della prima riga del titolo */
+.news__item::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background-color: var(--color-paper);
+}
+
+/* Il titolo è il link: grande abbastanza da toccarlo comodamente anche da smartphone */
+.news__link {
+  font-family: var(--font-headline);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.3125rem);
+  line-height: 1.35;
+  color: var(--color-ink);
+  text-decoration: none;
+  /* Spezzo le parole troppo lunghe, come gli indirizzi, invece di farle uscire dallo schermo */
+  overflow-wrap: anywhere;
+}
+
+/* I titoli già aperti cambiano colore: così riconosco le news che ho già letto */
+.news__link:visited {
+  color: var(--color-visited);
+}
+
+.news__link:hover {
+  color: var(--color-signal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* La data va sotto il titolo, più piccola, con cifre della stessa larghezza per allinearle */
+.news__date {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-graphite);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Messaggi di stato e pulsante
+   ========================================================================== */
+
+/* Tengo sempre uno spazio per il messaggio, così la pagina non salta quando compare */
+.news__status {
+  min-height: 1.5em;
+  margin: 0 0 var(--space-4) var(--space-5);
+  color: var(--color-graphite);
+  font-size: 0.9375rem;
+}
+
+/* L'errore si distingue con il colore e con una barra laterale, non solo con il colore */
+.news__status--error {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-error);
+  color: var(--color-error);
+}
+
+.news__button {
+  margin-left: var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  border: 2px solid var(--color-ink);
+  border-radius: 0.375rem;
+  background-color: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+/* Al passaggio del mouse il pulsante si riempie, ma solo se è cliccabile */
+.news__button:hover:not(:disabled) {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Durante il caricamento il pulsante appare attenuato e il cursore indica l'attesa */
+.news__button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ==========================================================================
+   Schermi più larghi
+   ========================================================================== */
+
+@media (min-width: 48rem) {
+  .site-header {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   Movimento ridotto
+   ========================================================================== */
+
+/* Rispetto chi ha chiesto al sistema di ridurre le animazioni */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
