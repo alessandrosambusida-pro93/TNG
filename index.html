@@ -5,7 +5,14 @@
     <meta charset="UTF-8" />
     <!-- Adatto la pagina alla larghezza dello schermo, anche da smartphone -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Descrivo la pagina per i motori di ricerca e per le anteprime dei link -->
+    <meta
+      name="description"
+      content="Le ultime notizie dal mondo tech, prese da Hacker News e caricate dieci alla volta."
+    />
     <title>Tech News | Hacker News Reader</title>
+    <!-- Collego l'icona della scheda: senza, il browser la cerca e segnala un errore in console -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
     <!-- Collego il foglio di stile: Vite lo elabora in sviluppo e in build -->
     <link rel="stylesheet" href="/css/style.css" />
   </head>
@@ -18,8 +25,9 @@
 
     <!-- Contenuto principale: la struttura è fissa, la view riempie solo la lista -->
     <main id="app" class="news">
-      <!-- Lista delle news: la view aggiunge qui una voce per ogni notizia -->
-      <ul id="news-list" class="news__list"></ul>
+      <!-- Lista delle news: la view aggiunge qui una voce per ogni notizia.
+           role="list" conserva il significato di lista anche quando il CSS toglie i pallini -->
+      <ul id="news-list" class="news__list" role="list"></ul>
 
       <!-- Messaggi di stato: role="status" li fa leggere ai lettori di schermo senza spostare il focus -->
       <p id="news-status" class="news__status" role="status" aria-live="polite"></p>

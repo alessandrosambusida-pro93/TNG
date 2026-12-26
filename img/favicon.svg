@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Disegno l'icona della scheda: la linea del tempo con un punto, come nella lista delle news -->
+  <rect width="32" height="32" rx="6" fill="#1b2430" />
+  <rect x="10" y="5" width="3" height="22" fill="#c5cdd6" />
+  <circle cx="11.5" cy="13" r="5" fill="#1b2430" stroke="#eef1f4" stroke-width="2.5" />
+  <rect x="19" y="11.5" width="8" height="3" rx="1.5" fill="#eef1f4" />
+  <rect x="19" y="18" width="6" height="3" rx="1.5" fill="#9aa6b4" />
+</svg>
