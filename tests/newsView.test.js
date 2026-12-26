@@ -2,7 +2,12 @@
 // Eseguo questo file in jsdom, un browser simulato: la view ha bisogno del DOM
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { createNewsView, BUTTON_LABELS, STATUS_MESSAGES } from '../js/views/newsView.js';
+import {
+  createNewsView,
+  BUTTON_LABELS,
+  STATUS_MESSAGES,
+  NEW_TAB_HINT,
+} from '../js/views/newsView.js';
 import { formatUnixTime, DATE_NOT_AVAILABLE } from '../js/utils/formatDate.js';
 
 // Creo una news di esempio con la stessa forma di quelle restituite dal service
@@ -58,7 +63,7 @@ describe('createNewsView', () => {
       view.appendStories([fakeStory(1)]);
       view.appendStories([fakeStory(2)]);
 
-      const titles = [...list.querySelectorAll('a')].map((link) => link.textContent);
+      const titles = [...list.querySelectorAll('.news__title')].map((title) => title.textContent);
       expect(titles).toEqual(['News 1', 'News 2']);
     });
 
@@ -76,8 +81,16 @@ describe('createNewsView', () => {
       view.appendStories([fakeStory(1, { title: maliciousTitle })]);
 
       const link = list.querySelector('a');
-      expect(link.textContent).toBe(maliciousTitle);
+      expect(link.querySelector('.news__title').textContent).toBe(maliciousTitle);
       expect(link.querySelector('img')).toBeNull();
+    });
+
+    it('aggiunge al link un avviso per i lettori di schermo, nascosto alla vista', () => {
+      view.appendStories([fakeStory(1)]);
+      const hint = list.querySelector('a .visually-hidden');
+
+      expect(hint.textContent).toBe(NEW_TAB_HINT);
+      expect(list.querySelector('a').textContent).toBe(`News 1${NEW_TAB_HINT}`);
     });
 
     it('mostra la data leggibile e la data standard nel tag time', () => {

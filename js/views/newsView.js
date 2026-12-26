@@ -18,6 +18,9 @@ export const STATUS_MESSAGES = Object.freeze({
     count === 1 ? '1 news non è stata caricata.' : `${count} news non sono state caricate.`,
 });
 
+// Avviso letto solo dai lettori di schermo: segnala che il link apre una nuova scheda
+export const NEW_TAB_HINT = ' (si apre in una nuova scheda)';
+
 // Classe CSS che applico al messaggio di stato quando è un errore
 const ERROR_CLASS = 'news__status--error';
 
@@ -31,10 +34,21 @@ function createStoryItem(story) {
   const link = document.createElement('a');
   link.className = 'news__link';
   link.href = story.url;
-  link.textContent = story.title;
   link.target = '_blank';
   // Impedisco alla pagina aperta di controllare la mia tramite window.opener
   link.rel = 'noopener noreferrer';
+
+  // Metto il titolo in un elemento dedicato, separato dall'avviso per i lettori di schermo
+  const title = document.createElement('span');
+  title.className = 'news__title';
+  title.textContent = story.title;
+
+  // Aggiungo l'avviso invisibile alla vista: chi usa un lettore di schermo sa che cambierà scheda
+  const hint = document.createElement('span');
+  hint.className = 'visually-hidden';
+  hint.textContent = NEW_TAB_HINT;
+
+  link.append(title, hint);
 
   // Mostro la data in formato leggibile dentro un tag time
   const time = document.createElement('time');
