@@ -1,0 +1,45 @@
+# Controllo automatico della qualità: GitHub lo esegue a ogni push e a ogni pull request su main.
+# Se un controllo fallisce, sul repository compare una X rossa invece della spunta verde.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Concedo al workflow solo il permesso di leggere il codice: non gli serve altro
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, formattazione, test e build
+    # Uso una macchina Linux messa a disposizione gratuitamente da GitHub
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarico il codice del repository
+        uses: actions/checkout@v7
+
+      - name: Installo Node.js con la versione indicata in .nvmrc
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          # Conservo i pacchetti scaricati tra un'esecuzione e l'altra, così l'installazione è più veloce
+          cache: npm
+
+      - name: Installo le dipendenze esattamente come in package-lock.json
+        run: npm ci
+
+      - name: Controllo il codice con ESLint
+        run: npm run lint
+
+      - name: Controllo la formattazione con Prettier
+        run: npm run format:check
+
+      - name: Eseguo i test e verifico le soglie di copertura
+        run: npm run coverage
+
+      - name: Genero la build di produzione
+        run: npm run build
